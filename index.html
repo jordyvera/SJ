@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Feliz San Valentín ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #1b0f17, #2b0f1f, #3a1326);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px 15px 10px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+    }
+
+    header p {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #ffd6e5;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 22px;
+      max-width: 360px;
+      margin: 22px auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+
+    /* CONTADOR */
+    .contador {
+      text-align: center;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* SLIDER */
+    .slider {
+      max-width: 300px;
+      margin: 10px auto 0;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.6s ease;
+    }
+
+    .slides img {
+      width: 300px;
+      height: 380px;
+      object-fit: cover;
+    }
+
+    .dots {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      background: #fff;
+      border-radius: 50%;
+      margin: 4px;
+      opacity: 0.3;
+    }
+
+    .dot.active {
+      opacity: 1;
+      background: #ff5e8e;
+    }
+
+    /* MENSAJE */
+    .mensaje {
+      font-size: 15px;
+      line-height: 1.75;
+      text-align: center;
+      color: #ffe6ee;
+    }
+
+    /* TARJETA MUSICA */
+    .musica {
+      background: linear-gradient(135deg, #0f0f12, #1a1a20);
+      border-radius: 22px;
+      padding: 18px;
+      max-width: 360px;
+      margin: 25px auto 40px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    .musica .titulo {
+      font-size: 15px;
+      color: #ff9bb3;
+      margin-bottom: 10px;
+    }
+
+    audio {
+      width: 100%;
+    }
+
+    /* LLUVIA */
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 18px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>💖 Feliz San Valentín 💖</h1>
+  <p>Para la persona que más amo, mi destello hermoso</p>
+</header>
+
+<div class="card contador" id="contador"></div>
+   
+      <center>     <h3> Nuestros mejores momentos mi estrellita hermosa.</h3> </center>
+<div class="slider">
+  <div class="slides" id="slides">
+    <img src="foto1.jpg">
+    <img src="foto2.jpeg">
+    <img src="fotor.jpeg">
+    <img src="foto4.jpeg">
+    <img src="foto5.jpeg">
+    <img src="foto6.jpeg">
+    <img src="foto8.jpeg">
+ <img src="nose.jpg">
+
+ </div>
+</div>
+
+<div class="dots" id="dots"></div>
+
+<div class="card">
+  <div class="mensaje">
+  <i>  JAJDKSKKS creo que las imágenes no quedaron centrales amor, bueno amor hoy en este dia tan hermoso, san Valentín, te vengo amor a expresarte mi amor, al igual como lo hago todos los días mi princesa, quiero que sepas que desde que llegastes a mi vida todo se siente diferente, mas bonito, mas real, no eres solo mi novia, eres mi lugar seguro, la persona que me hace sonreír sin darme cuenta y pensar hacia aquel futuro en donde estemos los dos mi estrellita.    <br><br>
+      Amo tu forma de ser, tus ojitos, tu sonrisa, tu cabello, tu nariz, tus manos, tus abrazos, todo TODO, absolutamente todo deti y hasta esos pequeños detalles que te hacen unica. Gracias por cuidarme, por quererme, por elegirme todos los días. Prometo seguir aquí, apoyándote, amándote y protegiendo lo nuestro. <br><br>
+   💕</i>
+  </div>
+</div>
+
+<div class="musica">
+  <div class="titulo">🎵 Understand — keshi</div>
+  <audio controls autoplay loop>
+    <source src="cancion.mp3" type="audio/mpeg" />
+  </audio>
+</div>
+
+<script>
+  /* CONTADOR */
+  const inicio = new Date('2025-12-01T00:00:00'); // cambia fecha
+
+  function actualizarContador() {
+    const ahora = new Date();
+    const diff = ahora - inicio;
+
+    const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutos = Math.floor((diff / (1000 * 60)) % 60);
+    const segundos = Math.floor((diff / 1000) % 60);
+
+    document.getElementById('contador').innerHTML =
+      `⏳ <b>${dias}</b> días, <b>${horas}</b> horas, <b>${minutos}</b> minutos y <b>${segundos}</b> segundos juntos ❤️`;
+  }
+
+  setInterval(actualizarContador, 1000);
+  actualizarContador();
+
+  /* SLIDER */
+  const slides = document.getElementById('slides');
+  const images = slides.children;
+  const dotsContainer = document.getElementById('dots');
+  let index = 0;
+
+  for (let i = 0; i < images.length; i++) {
+    const dot = document.createElement('span');
+    dot.classList.add('dot');
+    if (i === 0) dot.classList.add('active');
+    dotsContainer.appendChild(dot);
+  }
+
+  const dots = document.querySelectorAll('.dot');
+
+  function showSlide(i) {
+    slides.style.transform = `translateX(-${300 * i}px)`;
+    dots.forEach(d => d.classList.remove('active'));
+    dots[i].classList.add('active');
+  }
+
+  setInterval(() => {
+    index = (index + 1) % images.length;
+    showSlide(index);
+  }, 3000);
+
+  /* LLUVIA */
+  function crearCorazon() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerText = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+
+  setInterval(crearCorazon, 350);
+</script>
+
+</body>
+</html>
